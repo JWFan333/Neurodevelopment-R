@@ -19,3 +19,9 @@ BiocManager::install(c("GSVA", "GSEABase", "limma", "edgeR"))
 install.packages(c("caret", "pROC", "ggplot2", "shapviz", "kernelshap",
                    "dplyr", "rmda", "catboost", "lightgbm", "DALEX",
                    "gridExtra", "tidyr", "fastshap"))
+## Run order
+1. limma.R   : raw counts + phenotype -> DEG list
+2. GSVA.R    : counts + nine-gene set -> GSVA scores
+3. ML.R      : GSVA scores + labels -> CV models, AUC, SHAP
+# Inputs expected: <count_matrix.tsv>, <phenotype.tsv>
+# Data: raw data not public (ethics/consent); available on request from corresponding author.
